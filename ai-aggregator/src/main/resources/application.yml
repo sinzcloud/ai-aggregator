@@ -1,0 +1,43 @@
+spring:
+  ai:
+    # ==================== OpenAI 配置 ====================
+    openai:
+      api-key: ${OPENAI_API_KEY:TEST_API_KEY}               # 环境变量 OPENAI_API_KEY，默认空
+      base-url: https://api.openai.com
+      chat:
+        options:
+          model: gpt-3.5-turbo
+          temperature: 0.7
+          max-tokens: 1000
+
+    # ==================== DeepSeek 配置（兼容 OpenAI 接口） ====================
+    deepseek:
+      api-key: ${DEEPSEEK_API_KEY:TEST_API_KEY}             # 环境变量 DEEPSEEK_API_KEY，默认空
+      base-url: https://api.deepseek.com
+      chat:
+        options:
+          model: deepseek-chat
+          temperature: 0.7
+          max-tokens: 1000
+
+    # ==================== Anthropic Claude 配置 ====================
+    anthropic:
+      api-key: ${ANTHROPIC_API_KEY:TEST_API_KEY}            # 环境变量 ANTHROPIC_API_KEY，默认空
+      chat:
+        options:
+          model: claude-3-5-sonnet-20241022
+          max-tokens: 1000
+          temperature: 0.7
+
+# ==================== 自定义默认平台（用于控制器 fallback） ====================
+ai:
+  default-provider: openai
+
+# ==================== 服务器端口 ====================
+server:
+  port: 8080
+
+# ==================== 日志配置（可选） ====================
+logging:
+  level:
+    org.springframework.ai: debug
